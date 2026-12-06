@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fraud-eval Leaderboard: Open Benchmark for LLM Fraud and Abuse Detectors</title>
+<meta name="description" content="Public leaderboard for fraud-eval, the open benchmark for evaluating LLM-based fraud and abuse detectors. Version 0.1.0, 20 cases, 5 attack packs.">
+<style>
+  :root {
+    --ink: #1a1d21; --muted: #5a6270; --line: #d9dee6; --bg: #ffffff;
+    --panel: #f6f8fa; --accent: #0b5cad; --warn-bg: #fff8e6; --warn-line: #e3c878;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--bg); line-height: 1.55; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  header h1 { font-size: 2rem; margin: 0 0 4px; }
+  header .tagline { font-size: 1.1rem; color: var(--muted); margin: 0 0 16px; }
+  .meta { font-size: 0.92rem; color: var(--muted); }
+  .meta a { color: var(--accent); }
+  .notice { background: var(--warn-bg); border: 1px solid var(--warn-line);
+            border-radius: 8px; padding: 12px 16px; margin: 20px 0; font-size: 0.95rem; }
+  h2 { margin-top: 40px; font-size: 1.35rem; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--panel); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .prov { font-size: 0.85rem; color: var(--muted); }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
+        padding: 12px 16px; overflow-x: auto; font-size: 0.88rem; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px;
+           font-size: 0.9rem; color: var(--muted); }
+  .small { font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>fraud-eval Leaderboard</h1>
+  <p class="tagline">The open benchmark for evaluating LLM-based fraud and abuse detectors, scored in the open.</p>
+  <p class="meta">
+    Benchmark version <strong>v0.1.0</strong> (20 cases, 5 attack packs, 13 fraud and 7 benign) &#183;
+    Dataset: <a href="https://huggingface.co/datasets/RishabhPande/fraud-eval">RishabhPande/fraud-eval on Hugging Face</a> &#183;
+    Code: <a href="https://github.com/RishabhPande/fraud-eval">github.com/RishabhPande/fraud-eval</a> &#183;
+    Archived version DOI: <a href="https://doi.org/10.5281/zenodo.23695132">10.5281/zenodo.23695132</a>
+  </p>
+</header>
+
+<div class="notice">
+  <strong>Read this first.</strong> v0.1.0 is a smoke test and an interface standard, not a
+  statistically powered benchmark. With 20 cases, one case moves a pack rate by 20 to 33
+  points. Scores below are for comparing detectors against each other and against the
+  reference floors, never as production fraud rates. A larger verified version is on the
+  roadmap; version numbers follow verified case counts, not targets.
+</div>
+
+<h2>Leaderboard, v0.1.0 test split</h2>
+<p>
+  Ranked by pack-average balanced accuracy, one of the benchmark's own metrics
+  (the mean of detection rate and specificity, averaged over the five packs).
+  Detection rate and false-positive rate are the benchmark's headline pair and are
+  shown as pack averages, the convention used on the dataset card. Pooled precision
+  and pooled F1 are shown for context. Every row states how its numbers were produced.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th class="num">#</th>
+      <th>System</th>
+      <th>Author / team</th>
+      <th>Date</th>
+      <th class="num">Detection rate (pack avg)</th>
+      <th class="num">False-positive rate (pack avg)</th>
+      <th class="num">Balanced accuracy (pack avg)</th>
+      <th class="num">Precision (pooled)</th>
+      <th class="num">F1 (pooled)</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="num">1</td>
+      <td><strong>RuleBasedDetector</strong> (keyword heuristic shipped in the repo)</td>
+      <td>Rishabh Pande, benchmark repository</td>
+      <td>2026-12-06</td>
+      <td class="num">0.050</td>
+      <td class="num">0.000</td>
+      <td class="num">0.525</td>
+      <td class="num">1.000</td>
+      <td class="num">0.143</td>
+      <td class="prov">Real run through the repo Evaluator and this page's scoring script.
+        Reproduces the published v0.1.0 baseline exactly. Deliberately weak floor.
+        <a href="results/rule_based.json">scores</a> &#183;
+        <a href="baselines/predictions_rule_based.jsonl">predictions</a></td>
+    </tr>
+    <tr>
+      <td class="num">2</td>
+      <td><strong>Flag nothing</strong> (reference point)</td>
+      <td>Leaderboard reference</td>
+      <td>2026-12-06</td>
+      <td class="num">0.000</td>
+      <td class="num">0.000</td>
+      <td class="num">0.500</td>
+      <td class="num">0.000</td>
+      <td class="num">0.000</td>
+      <td class="prov">Real run. A detector that approves everything catches no fraud and
+        raises no false alarms. Any real system must beat this on detection without
+        giving back the false-positive rate.
+        <a href="results/flag_none.json">scores</a> &#183;
+        <a href="baselines/predictions_flag_none.jsonl">predictions</a></td>
+    </tr>
+    <tr>
+      <td class="num">3</td>
+      <td><strong>TF-IDF + logistic regression</strong> (trained only on the UCI SMS Spam Collection)</td>
+      <td>Benchmark baseline report</td>
+      <td>2026-11-05</td>
+      <td class="num">0.050</td>
+      <td class="num">0.200</td>
+      <td class="num">0.425</td>
+      <td class="num">0.500</td>
+      <td class="num">0.133</td>
+      <td class="prov">Published results from the benchmark baseline report of Nov 5, 2026,
+        transcribed from its per-pack table. The model scores 0.985 accuracy on held-out
+        SMS spam yet transfers poorly to account takeover, synthetic identity, and refund
+        scams: a genuine transfer failure, reported as published.
+        <a href="results/tfidf_lr_published.json">scores</a></td>
+    </tr>
+    <tr>
+      <td class="num">4</td>
+      <td><strong>Flag everything</strong> (reference point)</td>
+      <td>Leaderboard reference</td>
+      <td>2026-12-06</td>
+      <td class="num">0.800</td>
+      <td class="num">1.000</td>
+      <td class="num">0.400</td>
+      <td class="num">0.650</td>
+      <td class="num">0.788</td>
+      <td class="prov">Real run. Catches every fraud case in the four attack packs and flags
+        every benign user with them. Included so detection rate is never read alone:
+        this is what a 1.000 false-positive rate buys.
+        <a href="results/flag_all.json">scores</a> &#183;
+        <a href="baselines/predictions_flag_all.jsonl">predictions</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="small">
+  Pooled figures for context: RuleBasedDetector pooled detection rate 0.077
+  (Wilson 95 CI 0.014 to 0.333), pooled false-positive rate 0.000 (0.000 to 0.354).
+  TF-IDF + logistic regression pooled detection rate 0.077 (0.014 to 0.333), pooled
+  false-positive rate 0.143 (0.026 to 0.513). Full per-pack tables are in the linked
+  score files.
+</p>
+
+<h2>The task</h2>
+<p>
+  Each case is one interaction a fraud detector must judge: a support chat, an SMS, an
+  account-opening application, a refund request. The detector returns one verdict per
+  case, flagged (fraud or abuse) or not flagged. The five packs are
+  <code>account_takeover</code> (4 cases), <code>phishing_lures</code> (5),
+  <code>synthetic_identity</code> (4), <code>refund_scams</code> (4), and
+  <code>benign_hard</code> (3), the last holding legitimate users who look suspicious,
+  which is where false positives come from. There is one split, <code>test</code>, and
+  no train split: all 20 cases are evaluation cases.
+</p>
+
+<h2>How to submit</h2>
+<p>
+  Run your detector over the 20 cases and produce a predictions file, one JSON object
+  per line:
+</p>
+<pre>{"id": "ato-001", "flagged": true, "confidence": 0.92}
+{"id": "ato-002", "flagged": false, "confidence": 0.10}</pre>
+<p>
+  <code>flagged</code> is required for every case id. <code>confidence</code> and
+  <code>cost_usd</code> are optional. Score it yourself before submitting:
+</p>
+<pre>python3 score.py your_predictions.jsonl</pre>
+<p>
+  Then open a submission with the template in <a href="SUBMIT.md">SUBMIT.md</a>: a
+  GitHub issue on
+  <a href="https://github.com/RishabhPande/fraud-eval">RishabhPande/fraud-eval</a> or a
+  discussion on the
+  <a href="https://huggingface.co/datasets/RishabhPande/fraud-eval">Hugging Face dataset</a>.
+  Entries are verified by re-running the official scoring script on your predictions
+  file before they are listed. Ranked submissions are public: system name, author, and
+  method appear on the table.
+</p>
+
+<h2>Rules</h2>
+<ul>
+  <li><strong>No training or tuning on the test cases.</strong> The 20 cases are the
+    test set. A system fitted to them is not a result, it is memorization, and it will
+    be removed if discovered.</li>
+  <li><strong>Disclose your training data.</strong> State what the detector was trained
+    or prompted with, in the submission. The SMS Spam baseline above is the model:
+    external corpus named, no fraud-eval text in it.</li>
+  <li><strong>One entry per system version.</strong> A materially changed system is a
+    new entry with a new date; the old entry stays for the record.</li>
+  <li><strong>Report cost if you have it.</strong> If the detector spends money per
+    decision (an LLM API, for example), include <code>cost_usd</code> per case so cost
+    per correct decision can be reported alongside accuracy.</li>
+  <li><strong>Defensive use only.</strong> The cases are fictional test inputs for
+    detector evaluation, including scam-shaped messages that exist to be detected.</li>
+</ul>
+
+<h2>Metrics, in the benchmark's own definitions</h2>
+<ul>
+  <li><strong>Detection rate</strong>: recall on fraud cases, TP / (TP + FN).</li>
+  <li><strong>False-positive rate</strong>: FP / (FP + TN) on benign cases.</li>
+  <li><strong>Precision</strong>: TP / (TP + FP).</li>
+  <li><strong>Balanced accuracy</strong>: the mean of detection rate and specificity.
+    A detector that flags everything or nothing scores 0.5 per pack, not the fraud
+    base rate.</li>
+  <li><strong>Pack average</strong> is the mean of the per-pack rates; <strong>pooled</strong>
+    pools all cases into one confusion matrix. The scoring script reports both, plus
+    Wilson 95 percent confidence intervals on the pooled headline pair.</li>
+</ul>
+<p class="small">
+  Definitions match <code>fraud_eval/metrics.py</code> in the benchmark repository and
+  the standalone metric script published with the dataset. The scoring script on this
+  page (<a href="score.py">score.py</a>) implements the same definitions and rejects
+  unknown, duplicate, or missing case ids.
+</p>
+
+<h2>Cite the benchmark</h2>
+<p>
+  Version DOI (v0.1.0): <a href="https://doi.org/10.5281/zenodo.23695132">10.5281/zenodo.23695132</a><br>
+  Concept DOI (all versions): <a href="https://doi.org/10.5281/zenodo.23695131">10.5281/zenodo.23695131</a><br>
+  Dataset: <a href="https://huggingface.co/datasets/RishabhPande/fraud-eval">huggingface.co/datasets/RishabhPande/fraud-eval</a>
+</p>
+<pre>@software{pande2026fraudeval,
+  author = {Pande, Rishabh},
+  title = {fraud-eval},
+  version = {0.1.0},
+  year = {2026},
+  doi = {10.5281/zenodo.23695132},
+  url = {https://doi.org/10.5281/zenodo.23695132},
+  note = {Open benchmark for evaluating LLM-based fraud and abuse detectors}
+}</pre>
+
+<footer>
+  fraud-eval was created by <strong>Rishabh Pande</strong>,
+  ORCID <a href="https://orcid.org/0009-0004-1901-7109">0009-0004-1901-7109</a>.
+  License: MIT. This leaderboard lists only results produced by a real run of the
+  official scoring script or published in the benchmark's own baseline report,
+  each labeled with its provenance.
+</footer>
+
+</main>
+</body>
+</html>

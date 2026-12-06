@@ -1,0 +1,17 @@
+fraud-eval official scoring: 20 cases (13 fraud, 7 benign)
+
+pack                 cases  detect     FPR   prec     F1  balacc
+----------------------------------------------------------------
+account_takeover         4   0.000   0.000  0.000  0.000   0.500
+benign_hard              3   0.000   0.000  0.000  0.000   0.500
+phishing_lures           5   0.250   0.000  1.000  0.400   0.625
+refund_scams             4   0.000   0.000  0.000  0.000   0.500
+synthetic_identity       4   0.000   0.000  0.000  0.000   0.500
+----------------------------------------------------------------
+PACK-AVERAGE            20   0.050   0.000  0.200  0.080   0.525
+POOLED                  20   0.077   0.000  1.000  0.143   0.538
+
+pooled detection rate 0.077 (Wilson 95 CI [0.0137, 0.3331])
+pooled false-positive rate 0.000 (Wilson 95 CI [0.0, 0.3543])
+
+Note: with 20 cases, one case moves a pack rate by 20 to 33 points. Treat v0.1.0 scores as a smoke test, not production results.
