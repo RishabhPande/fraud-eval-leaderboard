@@ -4,11 +4,10 @@ Public leaderboard package for **fraud-eval**, the open benchmark for
 evaluating LLM-based fraud and abuse detectors, by Rishabh Pande
 (ORCID https://orcid.org/0009-0004-1901-7109).
 
-This folder is a self-contained, static package: one HTML page, one
-scoring script, the v0.1.0 reference data, the baseline runs behind
-the current table, and the submission paperwork. It is built and
-verified locally. Nothing here has been published yet; see
-LAUNCH_CHECKLIST.md for what remains before launch.
+This repository is a self-contained, static package: one HTML page,
+one scoring script, the v0.1.0 reference data, the baseline runs
+behind the current table, and the submission paperwork. The page is
+live at https://rishabhpande.github.io/fraud-eval-leaderboard/.
 
 ## The benchmark in one paragraph
 
@@ -49,7 +48,6 @@ unchanged here:
 | examples/predictions_example.jsonl | Worked example predictions (the repo rule-based baseline) |
 | examples/expected_output.txt | What score.py prints for the worked example |
 | SUBMIT.md | Submission route and entry template |
-| LAUNCH_CHECKLIST.md | What Rishabh still has to approve before anything goes public |
 
 ## Quick start
 
@@ -58,6 +56,12 @@ unchanged here:
 Expected output: pack-average detection rate 0.050, pack-average
 false-positive rate 0.000, pooled detection rate 0.077, pooled
 false-positive rate 0.000. Full text in examples/expected_output.txt.
+
+To regenerate the baseline predictions, clone
+https://github.com/RishabhPande/fraud-eval next to this repository
+(or set FRAUD_EVAL_DIR to its path), then:
+
+    python3 baselines/run_baselines.py
 
 ## Current rows and where each number came from
 
