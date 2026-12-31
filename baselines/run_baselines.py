@@ -13,15 +13,20 @@ Detectors:
   flag_none    reference point: flags no case
 
 Usage: python3 run_baselines.py
+
+Needs the benchmark code: a checkout of RishabhPande/fraud-eval next
+to this repository (or at FRAUD_EVAL_DIR), or an installed fraud_eval.
 """
 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
-REPO = Path.home() / "workspace" / "projects" / "fraud-eval"
+REPO = Path(os.environ.get("FRAUD_EVAL_DIR")
+            or Path(__file__).resolve().parents[2] / "fraud-eval")
 sys.path.insert(0, str(REPO))
 
 from fraud_eval import AttackPack, Evaluator          # noqa: E402
