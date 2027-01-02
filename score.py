@@ -82,13 +82,33 @@ def pack_metrics(name: str, rows: list[tuple[bool, bool]]) -> dict:
     }
 
 
+def _no_repeated_keys(pairs: list) -> dict:
+    # json keeps the last value, so a repeated "flagged" would be scored silently
+    out = {}
+    for key, value in pairs:
+        if key in out:
+            raise ValueError(f"key {key!r} appears twice")
+        out[key] = value
+    return out
+
+
 def load_jsonl(path: Path) -> list[dict]:
+    """One JSON object per line. Errors name the file and line."""
     out = []
-    with path.open(encoding="utf-8") as fh:
-        for line in fh:
+    # utf-8-sig also accepts the byte-order mark some Windows editors add
+    with path.open(encoding="utf-8-sig") as fh:
+        for number, line in enumerate(fh, 1):
             line = line.strip()
-            if line:
-                out.append(json.loads(line))
+            if not line:
+                continue
+            where = f"error: {path.name} line {number}"
+            try:
+                row = json.loads(line, object_pairs_hook=_no_repeated_keys)
+            except ValueError as exc:
+                raise SystemExit(f"{where}: {exc}")
+            if not isinstance(row, dict) or not isinstance(row.get("id"), str):
+                raise SystemExit(f'{where}: expected an object with a text "id"')
+            out.append(row)
     return out
 
 
